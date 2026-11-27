@@ -77,6 +77,8 @@ import { JUMP_MAX } from "./pose-layers.js";
 import { createRats, ratsFast } from "./rats.js";
 import { createSidewalkIndex } from "./sidewalk-height.js";
 import { createGlow } from "./glow.js";
+import { createSkidMarks } from "./skid-marks.js";
+import { createCrashFx } from "./crash-fx.js";
 import { createMinimap } from "./minimap.js";
 import { createContextGuard } from "./context-guard.js";
 import { hud } from "./hud.js";
@@ -903,6 +905,9 @@ async function start() {
   const crashSounds = await createCarCrashSounds(driveFx.listener);
   if (traffic.useCrashSounds) traffic.useCrashSounds(crashSounds);
   if (drive.useCrashSounds) drive.useCrashSounds(crashSounds);
+  const skidMarks = await createSkidMarks(scene);
+  const crashFx = await createCrashFx(scene);
+  if (drive.useCrashFx) drive.useCrashFx(crashFx);
   const vitals = createPlayerVitals();
   // HUD reads player.health and player.high on this object (and the sprite).
   bindPlayerVitals(playerSprite, vitals);
@@ -1118,6 +1123,30 @@ async function start() {
     get drive() {
       return drive;
     },
+    get debugInput() {
+      return debugDriveInput;
+    },
+    setDriveInput(input = {}) {
+      const next = {
+        forward: Boolean(input.forward),
+        brake: Boolean(input.brake),
+        left: Boolean(input.left),
+        right: Boolean(input.right),
+      };
+      debugDriveInput = (next.forward || next.brake || next.left || next.right) ? next : null;
+      for (const code of ["KeyW", "KeyS", "KeyA", "KeyD"]) held.delete(code);
+      if (next.forward) held.add("KeyW");
+      if (next.brake) held.add("KeyS");
+      if (next.left) held.add("KeyA");
+      if (next.right) held.add("KeyD");
+      if (drive.driving) drive.control(next);
+    },
+    get skids() {
+      return skidMarks;
+    },
+    get crashFx() {
+      return crashFx;
+    },
     get camera() {
       return camera;
     },
@@ -1151,6 +1180,7 @@ async function start() {
   let exitDoor = null;
   let last = performance.now();
   let lastDraw = last;
+  let debugDriveInput = null;
 
   function footHeight() {
     const roadY = traffic.roadHeight(player.x, player.z, player.y);
@@ -1400,7 +1430,7 @@ async function start() {
     const previousZ = player.z;
 
     if (drive.driving && !vitals.dead) {
-      drive.control({
+      drive.control(debugDriveInput || {
         forward: held.has("KeyW"),
         brake: held.has("KeyS"),
         left: held.has("KeyA"),
@@ -1576,7 +1606,14 @@ async function start() {
       if (traffic.setLampGlow) traffic.setLampGlow(sky.lampEmissive);
     }
     glow.update(camX, camZ, traffic.lights(camX, camZ), legacySky ? 1 : sky.glowScale);
-    driveFx.update(step, drive.driving ? drive.sample() : null, traffic.cars(), camX, camZ);
+    const driveSample = drive.driving ? drive.sample() : null;
+    driveFx.update(step, driveSample, traffic.cars(), camX, camZ);
+    skidMarks.update(step, {
+      player: driveSample,
+      traffic: traffic.cars(),
+      surfaceY: (x, z, y) => traffic.roadHeight(x, z, y),
+    });
+    crashFx.update(step);
     placeCamera(camX, camZ);
     const shake = sampleShake(realDt);
     shakeX = shake.x;

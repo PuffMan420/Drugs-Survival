@@ -1157,6 +1157,7 @@ export function createSim(plan, models, pick) {
         if (limit < 8 && !backing) driver.wait += dt;
         else driver.wait = 0;
         driver.blocked = blocked;
+        const speedBefore = driver.speed;
         if (backing) {
           driver.speed = Math.max(0, driver.speed - BRAKE * stepDt);
           if (driver.speed < 8) driver.dist = Math.max(0, driver.dist - 70 * stepDt);
@@ -1165,6 +1166,8 @@ export function createSim(plan, models, pick) {
         } else {
           driver.speed = Math.max(limit, driver.speed - BRAKE * stepDt);
         }
+        // Visual only: existing BRAKE / limit math is unchanged.
+        driver.braking = !backing && speedBefore > limit + 1 && speedBefore >= 28;
         if ((driver.speed < 1 && !backing) || (driver.wait > STUCK_TIME && !blocked)) {
           continue;
         }

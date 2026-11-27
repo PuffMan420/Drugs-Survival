@@ -8,6 +8,7 @@ import {
   PlaneGeometry,
   SRGBColorSpace,
 } from "three";
+import { tailGlowScale } from "./skid-marks.js";
 
 function radialTexture(stops) {
   const canvas = document.createElement("canvas");
@@ -84,7 +85,7 @@ export function createGlow(scene) {
           place(heads, headCount, light.x, light.y == null ? 4.2 : light.y, light.z, scale);
           headCount += 1;
         } else if (tailCount < 64) {
-          place(tails, tailCount, light.x, light.y == null ? 4.2 : light.y, light.z, scale);
+          place(tails, tailCount, light.x, light.y == null ? 4.2 : light.y, light.z, tailGlowScale(scale, light.flare));
           tailCount += 1;
         }
       }

@@ -63,6 +63,7 @@ export function createDrive(physics, scene) {
   let commanded = { x: 0, z: 0 };
   let pendingExit = false;
   let crashSounds = null;
+  let crashFx = null;
   const rayGroups = groups(GROUP.WHEEL, GROUP.ROAD);
   const notChassis = (collider) => collider.handle !== chassisCol.handle;
   const blended = {};
@@ -106,6 +107,16 @@ export function createDrive(physics, scene) {
       const bang = crashDamageFromLostSpeed(lost);
       if (bang > 0) {
         const result = applyCarDamage(occupied, bang);
+        if (crashFx) {
+          crashFx.burstFromLost({
+            x: occupied.x,
+            y: (occupied.y || 0.6) + 3.2,
+            z: occupied.z,
+            vx: velocity.x,
+            vz: velocity.z,
+            lost,
+          });
+        }
         if (result.damaged && crashSounds) {
           crashSounds.play({
             damage: bang,
@@ -131,6 +142,12 @@ export function createDrive(physics, scene) {
     arcade.syncYaw(yawOf(chassis.rotation()));
     const motion = arcade.step(h, input, onGround());
     commanded = { x: motion.vx, z: motion.vz };
+    occupied.braking = Boolean(input.brake);
+    occupied.speed = Math.hypot(motion.vx, motion.vz);
+    occupied.emit = !!motion.emit;
+    occupied.slip = motion.drift || 0;
+    occupied.vx = motion.vx;
+    occupied.vz = motion.vz;
     const wheels = vehicle.numWheels();
     for (let i = 0; i < wheels; i += 1) {
       vehicle.setWheelSteering(i, 0);
@@ -154,6 +171,9 @@ export function createDrive(physics, scene) {
   return {
     get driving() {
       return occupied != null;
+    },
+    get grounded() {
+      return chassis ? onGround() : false;
     },
     // The physics body, for tests and later systems; null while walking.
     get body() {
@@ -261,6 +281,9 @@ export function createDrive(physics, scene) {
       // Hand the car back to traffic, standing still where it was left.
       car.held = false;
       car.speed = 0;
+      car.braking = false;
+      car.emit = false;
+      car.slip = 0;
       car.wait = 0;
       const reachX = (car.w || 36) / 2 + 22;
       const reachZ = (car.h || 70) / 2 + 22;
@@ -296,6 +319,9 @@ export function createDrive(physics, scene) {
     useCrashSounds(sounds) {
       crashSounds = sounds;
     },
+    useCrashFx(fx) {
+      crashFx = fx;
+    },
     // Held keys for the coming physics steps.
     control(next) {
       input = next || IDLE;
@@ -316,6 +342,11 @@ export function createDrive(physics, scene) {
     sample() {
       if (!occupied || !arcade) return null;
       writePose(false);
+      const feel = arcade.feel();
+      occupied.braking = Boolean(input.brake);
+      occupied.speed = Math.hypot(feel.vx, feel.vz);
+      occupied.emit = !!feel.emit;
+      occupied.slip = feel.drift || 0;
       return {
         x: occupied.x,
         y: occupied.y,
@@ -323,7 +354,9 @@ export function createDrive(physics, scene) {
         angle: occupied.angle,
         w: occupied.w,
         h: occupied.h,
-        ...arcade.feel(),
+        braking: occupied.braking,
+        speed: occupied.speed,
+        ...feel,
       };
     },
   };

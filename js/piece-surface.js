@@ -5,6 +5,13 @@ import { groundSnapOffset } from "./ground-scale.js";
 
 const UNIT = 4 * TILE;
 export const ROAD_Y = 0.2;
+// Kenney road GLBs sit on local y=0. The asphalt driving surface is at
+// local 0.01 and the curb/sidewalk is at 0.02. After the default 4-tile
+// (192) piece scale, the asphalt top is at 2.12, not at ROAD_Y itself.
+export const ROAD_ASPHALT_LOCAL = 0.01;
+export const ASPHALT_Y = ROAD_Y + UNIT * ROAD_ASPHALT_LOCAL;
+// Lane / tire pose in built-lanes.js sits this far above the asphalt.
+export const TIRE_ABOVE_ASPHALT = 0.15;
 // 24-bit depth precision at fog distance (6000-8000) is about 0.21-0.38.
 // Keep this gap between city lots, yard stamps, and the underside of roads.
 export const SURFACE_GAP = 0.5;

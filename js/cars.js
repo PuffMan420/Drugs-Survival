@@ -50,6 +50,7 @@ import { pushOutOfCars } from "./car-push.js";
 import { createSim, headingAngle, planCars, settleParked } from "./routes.js";
 import { handlingClassFor } from "./car-handling.js";
 import { signalNow } from "./signals.js";
+import { brakeLightFlare } from "./skid-marks.js";
 
 // Footprints in the same car units as the CARS list below.
 export const CITYPACK_CAR_W = 37;
@@ -1598,7 +1599,7 @@ export async function createTraffic(scene, map, pieces = []) {
   const driversByGroup = groups.map(() => []);
   const listed = [];
   const LIGHT_CAP = 192;
-  const lightPool = Array.from({ length: LIGHT_CAP }, () => ({ kind: "head", x: 0, y: 0, z: 0 }));
+  const lightPool = Array.from({ length: LIGHT_CAP }, () => ({ kind: "head", x: 0, y: 0, z: 0, flare: 1 }));
   const lightList = [];
   const nearPool = parkedBodies.map(() => ({ car: null, dist: 0 }));
   const nearList = [];
@@ -1754,12 +1755,13 @@ export async function createTraffic(scene, map, pieces = []) {
     if (!car.wrecked && !car.held && copFree.length < 8) copFree.push(car);
   }
 
-  function pushLight(kind, x, y, z) {
+  function pushLight(kind, x, y, z, flare = 1) {
     const slot = lightPool[lightList.length];
     slot.kind = kind;
     slot.x = x;
     slot.y = y;
     slot.z = z;
+    slot.flare = flare;
     lightList.push(slot);
   }
 
@@ -1930,8 +1932,13 @@ export async function createTraffic(scene, map, pieces = []) {
         const y = car.y == null ? 4.2 : car.y + 3.6;
         pushLight("head", car.x + fx * nose + rx * side, y, car.z + fz * nose + rz * side);
         pushLight("head", car.x + fx * nose - rx * side, y, car.z + fz * nose - rz * side);
-        pushLight("tail", car.x - fx * tail + rx * side, y, car.z - fz * tail + rz * side);
-        pushLight("tail", car.x - fx * tail - rx * side, y, car.z - fz * tail - rz * side);
+        const flare = brakeLightFlare(Boolean(car.braking) && (car.speed || 0) > 8);
+        // Flared discs sit just above the roof so a top-down camera can see them.
+        const tailY = flare > 1
+          ? (car.y == null ? 0.6 : car.y) + Math.max(car.bodyH || 18, 14) + 1.4
+          : y;
+        pushLight("tail", car.x - fx * tail + rx * side, tailY, car.z - fz * tail + rz * side, flare);
+        pushLight("tail", car.x - fx * tail - rx * side, tailY, car.z - fz * tail - rz * side, flare);
       };
       for (const car of sim.drivers) pushCar(car);
       nearList.length = 0;

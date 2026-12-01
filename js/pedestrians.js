@@ -74,10 +74,10 @@ const CLIP_NAMES = {
 };
 const CROWD = 1200;
 const BLOCK = 6;
-// Starting hit points. A fist takes two hits; a bat, pistol, bottle, or a fast car takes one.
-const PED_HP = 2;
-// Damage used when hurt() is not given an amount (bat, pistol, bottle, run-over).
-const KILL_DAMAGE = 2;
+// Starting hit points for a street person on the new scale (cops use COP_HP 100).
+export const PED_HP = 50;
+// Damage used when hurt() is not given an amount (run-over fallback if ragdoll fails).
+export const KILL_DAMAGE = 100;
 // How far a gunshot scare reaches, and how long those people sprint away.
 const PANIC_RANGE = 900;
 const PANIC_TIME = 6;
@@ -819,7 +819,7 @@ export async function createPedestrians(scene, map, pieces = [], feetAt = null, 
       y: ped.live.holder.position.y + 16,
       ground: sole(ped.x, ped.z) + 0.35,
     };
-    // A punch leaves them on 1 HP. Play the hit, then let update() resume walking.
+    // A hit that leaves them standing plays the react clip, then update() resumes walking.
     if (ped.hp > 0) {
       ped.phase = "react";
       ped.phaseTime = 0;
@@ -1038,13 +1038,16 @@ export async function createPedestrians(scene, map, pieces = [], feetAt = null, 
     },
     // A cop is a pedestrian police.js steers: it sets x, z, dx, dz and
     // copGait each frame; update() only animates it. Hurt like anyone else.
-    // variant picks the body: 0 normal cop, 1 cowboy-hat cop (COP_MODELS).
-    spawnCop(x, z, hp = PED_HP, variant = 0) {
+    // variant picks the body: 0 normal cop, 1 fat sheriff (COP_MODELS).
+    // pace scales the jog/walk clip speed to match police.js movement
+    // (COP_VARIANT_SPEED), so the feet do not slide.
+    spawnCop(x, z, hp = PED_HP, variant = 0, pace = 1) {
       copSalt += 1;
       const kind = Math.min(COP_MODELS.length - 1, Math.max(0, Math.floor(Number(variant) || 0)));
       const ped = {
         proto: COP_PROTO + kind,
         copVariant: kind,
+        copPace: Number.isFinite(pace) && pace > 0 ? pace : 1,
         look: null,
         vary: 1,
         salt: copSalt,
@@ -1154,8 +1157,10 @@ export async function createPedestrians(scene, map, pieces = [], feetAt = null, 
           showClip(ped, gait);
           // Cops jog at native Jog_Fwd_Loop speed (timeScale 1), same gait as
           // a pedestrian jog, so the feet match COP_SPEED (= PLAYER_SPEED).
+          // A slower body (copPace < 1, the fat sheriff) plays jog and walk
+          // slower by the same factor. Idle stays at 1.
           if (!ONESHOTS.includes(gait)) {
-            ped.live.actions[gait].setEffectiveTimeScale(1);
+            ped.live.actions[gait].setEffectiveTimeScale(gait === "idle" ? 1 : (ped.copPace || 1));
           }
           ped.live.mixer.update(step);
           ped.live.holder.position.set(ped.x, sole(ped.x, ped.z), ped.z);

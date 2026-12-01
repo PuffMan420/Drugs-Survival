@@ -25,8 +25,9 @@ export const COPS_PER_STAR = 1;
 export const COP_SPAWN_GAP = 0.6;
 // Units from the player's centre a cop can punch from (player punch reach is 36).
 export const COP_REACH = 40;
-// Hit points; a fist takes two hits on a pedestrian, three on a cop.
-export const COP_HP = 3;
+// Hit points of a normal cop on the shared 100 scale (street people have 50,
+// the fat sheriff FAT_COP_HP).
+export const COP_HP = 100;
 // Busted: a cop in reach for BUST_TIME seconds while health is below BUST_HEALTH.
 // Cops stop punching below BUST_HEALTH, so they arrest instead of killing.
 export const BUST_TIME = 3;
@@ -34,14 +35,39 @@ export const BUST_HEALTH = 30;
 export const BUST_CASH_LOSS = 0.5;
 // Spawn and despawn distance past the visible half-diagonal.
 export const OFFSCREEN_MARGIN = 80;
-// Share of cops that spawn as the cowboy-hat cop (0.15 = 15%). The rest are
-// the normal helmet cop. 0 means never, 1 means always.
-export const COP_COWBOY_CHANCE = 0.15;
+// Share of cops that spawn as the fat sheriff (cowboy hat, 0.07 = 7%). The
+// rest are the normal helmet cop. 0 means never, 1 means always.
+export const COP_COWBOY_CHANCE = 0.07;
+// Fat sheriff hit points (normal cops use COP_HP).
+export const FAT_COP_HP = 120;
+// Speed factor per cop body (index = COP_MODELS index): 0 helmet cop, 1 fat
+// sheriff. Scales chase and leave speed and the jog/walk clip speed together,
+// so the feet do not slide. Hitbox and reach are the same for both.
+export const COP_VARIANT_SPEED = [1, 0.85];
+export const COP_VARIANT_HP = [COP_HP, FAT_COP_HP];
 
-// Which cop body to spawn: 0 normal (helmet), 1 cowboy hat.
+// Which cop body to spawn: 0 normal (helmet), 1 fat sheriff (cowboy hat).
 // roll is a number from 0 up to 1 (Math.random() in the game).
 export function pickCopVariant(roll = Math.random(), chance = COP_COWBOY_CHANCE) {
   return roll < chance ? 1 : 0;
+}
+
+// Speed factor for a cop body (1 when the variant is unknown).
+export function copSpeedFactor(variant) {
+  const f = COP_VARIANT_SPEED[Math.floor(Number(variant) || 0)];
+  return Number.isFinite(f) ? f : 1;
+}
+
+// Starting hit points for a cop body (COP_HP when the variant is unknown).
+export function copHp(variant) {
+  const hp = COP_VARIANT_HP[Math.floor(Number(variant) || 0)];
+  return Number.isFinite(hp) ? hp : COP_HP;
+}
+
+// Spawn one cop body with its own hit points and pace, always passed
+// explicitly (spawnCop's own default is the street-person PED_HP).
+function spawnCopBody(pedestrians, x, z, variant = pickCopVariant()) {
+  return pedestrians.spawnCop(x, z, copHp(variant), variant, copSpeedFactor(variant));
 }
 
 // True when any living cop is within range of (px, pz). Dead cops do not count.
@@ -95,7 +121,7 @@ export function createPolice({ pedestrians, player, wanted, economy, onBusted, c
     const angle = Math.random() * Math.PI * 2;
     const x = player.x + Math.cos(angle) * radius;
     const z = player.z + Math.sin(angle) * radius;
-    const ped = pedestrians.spawnCop(x, z, COP_HP, pickCopVariant());
+    const ped = spawnCopBody(pedestrians, x, z);
     if (ped) cops.push({ ped, cooldown: 0, leaving: false, lastPunch: "" });
   }
 
@@ -163,11 +189,13 @@ export function createPolice({ pedestrians, player, wanted, economy, onBusted, c
         if (cop.punchAge >= cop.punchPose) cop.punching = false;
         continue;
       }
+      // The fat sheriff moves at COP_VARIANT_SPEED[1] of the normal pace.
+      const pace = copSpeedFactor(ped.copVariant);
       if (cop.leaving) {
         ped.dx = -dx / dist;
         ped.dz = -dz / dist;
-        ped.x += ped.dx * COP_LEAVE_SPEED * dt;
-        ped.z += ped.dz * COP_LEAVE_SPEED * dt;
+        ped.x += ped.dx * COP_LEAVE_SPEED * pace * dt;
+        ped.z += ped.dz * COP_LEAVE_SPEED * pace * dt;
         ped.copGait = "walk";
         if (dist > radius) removeCop(cop);
         continue;
@@ -175,7 +203,7 @@ export function createPolice({ pedestrians, player, wanted, economy, onBusted, c
       ped.dx = dx / dist;
       ped.dz = dz / dist;
       if (dist > COP_REACH) {
-        const stepLen = Math.min(COP_SPEED * dt, dist - COP_REACH * 0.8);
+        const stepLen = Math.min(COP_SPEED * pace * dt, dist - COP_REACH * 0.8);
         ped.x += ped.dx * stepLen;
         ped.z += ped.dz * stepLen;
         ped.copGait = COP_CHASE_GAIT;
@@ -223,7 +251,7 @@ export function createPolice({ pedestrians, player, wanted, economy, onBusted, c
     for (const spot of spots || []) {
       const alive = cops.filter((c) => !c.ped.dead).length;
       if (alive >= limit) break;
-      const ped = pedestrians.spawnCop(spot.x, spot.z, COP_HP, pickCopVariant());
+      const ped = spawnCopBody(pedestrians, spot.x, spot.z);
       if (!ped) continue;
       cops.push({ ped, cooldown: 0, leaving: false, lastPunch: "", fromCar: true });
       made += 1;

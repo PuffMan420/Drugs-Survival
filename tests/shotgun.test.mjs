@@ -28,7 +28,7 @@ import { SMG_FIRE_RATE, SMG_MAG, SMG_SPREAD_DEG } from "../js/smg.js";
 
 test("the shotgun blast is five pellets, one a second, six shells", () => {
   assert.equal(SHOTGUN_PELLETS, 5);
-  assert.equal(SHOTGUN_PELLET_DAMAGE, 1);
+  assert.equal(SHOTGUN_PELLET_DAMAGE, 10);
   assert.equal(SHOTGUN_RANGE, 144);
   assert.equal(SHOTGUN_SPREAD_DEG, 20);
   assert.equal(SHOTGUN_FIRE_DELAY, 1);

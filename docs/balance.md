@@ -75,14 +75,14 @@ Street-drug bags (meth and FULE) fill the HIGH orb for as long as their buff las
 
 ## Weapons (your attacks)
 
-Damage numbers to *people* live in `js/pistol.js` (even for the bat and bottle). A pedestrian has 2 HP, so a punch leaves them up and a second punch (or one bat, bottle, or pistol shot) drops them. While you have HIGH, those amounts are multiplied by `HIGH_DAMAGE_DEALT`.
+Damage numbers to *people* live in `js/pistol.js` (even for the bat and bottle). A street person has 50 HP, a normal cop 100 HP and the fat sheriff 120 HP (`FAT_COP_HP`). While you have HIGH, those amounts are multiplied by `HIGH_DAMAGE_DEALT`. Hits to kill a street person without HIGH: punch 3, bottle or light bat 2, heavy bat 1, pistol 2, scorpion 4, a full close shotgun blast 1 (2 at range if fewer pellets hit), explosion or run-over 1. Hits to kill a cop: punch 6 (5 if a hook lands), bottle or light bat 3, heavy bat 2, pistol 3, scorpion 7, a full close shotgun blast 2, explosion or run-over 1. Hits to kill the fat sheriff: punch 8 (6 with hooks), bottle or light bat 4, heavy bat 2, pistol 4, scorpion 8, a full close shotgun blast 3, run-over 1; one explosion (100) leaves him standing on 20.
 
 | Name | Value | File | What it does |
 |---|---|---|---|
-| PUNCH_DAMAGE | 1 | js/pistol.js | Damage of one fist hit to a person. |
-| BAT_DAMAGE | 2 | js/pistol.js | Damage of one bat hit to a person (one-hit knockout). |
-| BOTTLE_DAMAGE | 2 | js/pistol.js | Damage of a thrown bottle to a person (one-hit knockout). |
-| PISTOL_DAMAGE | 2 | js/pistol.js | Damage of one pistol shot to a person (one-hit knockout). |
+| PUNCH_DAMAGE | 17 | js/pistol.js | Damage of one jab or cross to a person. A hook deals this times `HOOK_DAMAGE_MULT`. |
+| BAT_DAMAGE | 34 | js/pistol.js | Damage of one light bat hit to a person. A heavy swing deals this times `BAT_HEAVY_DAMAGE_MULT`. |
+| BOTTLE_DAMAGE | 34 | js/pistol.js | Damage of a thrown bottle to a person. |
+| PISTOL_DAMAGE | 35 | js/pistol.js | Damage of one pistol shot to a person. |
 | PUNCH_REACH | 36 | js/punch.js | How far a punch can reach, from the player's centre (a bit under one tile). |
 | PUNCH_SIDE | 14 | js/punch.js | How wide the punch hit box is. A person beside or behind you is missed. |
 | JAB_HIT | 0.208 | js/punch.js | Seconds into the jab clip when the punch actually lands. |
@@ -105,17 +105,17 @@ Damage numbers to *people* live in `js/pistol.js` (even for the bat and bottle).
 | HOOK_POSE | 0.4667 | js/punch.js | How long the hook pose lasts, in seconds (14 frames at 30 fps). |
 | HOOK_DAMAGE_MULT | 2 | js/punch.js | Every 3rd punch is a hook and deals punch damage times this. |
 | BOTTLE_RELEASE | 0.45 | js/bottle.js | Fraction of the overhand throw when the bottle leaves the hand. |
-| SMG_DAMAGE | 1 | js/smg.js | Damage of one scorpion bullet to a person. |
-| SMG_RANGE | 200 | js/smg.js | How far a scorpion bullet can hit. |
+| SMG_DAMAGE | 15 | js/smg.js | Damage of one scorpion bullet to a person. |
+| SMG_RANGE | 240 | js/smg.js | How far a scorpion bullet can hit. |
 | SMG_FIRE_RATE | 12 | js/smg.js | Scorpion shots per second while the fire button is held. |
 | SMG_MAG | 20 | js/smg.js | Scorpion shots before a reload. |
-| SMG_SPREAD_DEG | 6 | js/smg.js | Widest angle a scorpion bullet can leave the aim line, in degrees. |
+| SMG_SPREAD_DEG | 2.5 | js/smg.js | Widest angle a scorpion bullet can leave the aim line, in degrees. |
 | SMG_SCALE | 0.22 | js/smg.js | Size of the scorpion in the hand. |
 | SMG_HAND | -0.2, 0.5, -0.09 | js/smg.js | Where the scorpion sits in the hand. The fist holds the brown grip. |
 | SMG_EULER | 90, 0, 90 deg | js/smg.js | Turn of the scorpion in the hand. Change this if it points the wrong way. |
 | SMG_MUZZLE | 0, 0.05, -2.4 | js/smg.js | Where the scorpion flash sits, in the gun's own axes. |
 | SHOTGUN_PELLETS | 5 | js/shotgun.js | Pellets in one shotgun blast. |
-| SHOTGUN_PELLET_DAMAGE | 1 | js/shotgun.js | Damage of one pellet. A close person is hit by more than one. |
+| SHOTGUN_PELLET_DAMAGE | 10 | js/shotgun.js | Damage of one pellet. A close person can take all five (50 damage). |
 | SHOTGUN_RANGE | 144 | js/shotgun.js | How far a pellet can hit (three tiles). |
 | SHOTGUN_SPREAD_DEG | 20 | js/shotgun.js | Widest angle a pellet can leave the aim line, in degrees. |
 | SHOTGUN_FIRE_DELAY | 1.0 | js/shotgun.js | Seconds before the shotgun can fire again. |
@@ -145,7 +145,7 @@ Damage numbers to *people* live in `js/pistol.js` (even for the bat and bottle).
 
 ## Cars (HP, crashes, smoke, fire)
 
-A wreck also hurts people in `BLAST_RADIUS` for `BLAST_DAMAGE` (same as a bat or pistol). Crash damage only applies to the car *you* are driving: damage = (speed lost − `CRASH_MIN_SPEED`) × `CRASH_DAMAGE_SCALE`. Example: losing 100 speed deals `(100 − 60) * 0.25` = 10 HP.
+A wreck also hurts people in `BLAST_RADIUS` for `BLAST_DAMAGE` (100, enough to drop a normal person). This is not used against cars. Crash damage only applies to the car *you* are driving: damage = (speed lost − `CRASH_MIN_SPEED`) × `CRASH_DAMAGE_SCALE`. Example: losing 100 speed deals `(100 − 60) * 0.25` = 10 HP.
 
 | Name | Value | File | What it does |
 |---|---|---|---|
@@ -160,7 +160,7 @@ A wreck also hurts people in `BLAST_RADIUS` for `BLAST_DAMAGE` (same as a bat or
 | WRECK_LIFE | 30 | js/car-damage.js | Seconds a wreck stays in the world before it is removed. |
 | WRECK_DESPAWN | 1120 | js/car-damage.js | A wreck is also removed if the player is this far away (units). |
 | BLAST_RADIUS | 60 | js/car-damage.js | How far an exploding wreck hurts people (a bit more than one tile). |
-| BLAST_DAMAGE | 2 | js/car-damage.js | Damage an explosion deals to a person in that radius (one-hit knockout). |
+| BLAST_DAMAGE | 100 | js/car-damage.js | Damage an explosion deals to a person in that radius. Not used against cars. |
 | PED_RADIUS | 8 | js/car-strike.js | How fat a person is for car-hit tests, in units. |
 | RUNOVER_SPEED | 40 | js/pedestrians.js | A car slower than this (units/s) shoves a pedestrian aside; faster, it knocks them down. |
 
@@ -212,7 +212,7 @@ Stars go from 0 to 5. A kill replaces the hit (it is not added on top). Decay on
 
 ## Police
 
-Cops jog at the player's jog speed, so you can outrun them by sprinting (`PLAYER_SPEED * 1.4`). At 1 star you get 1 cop, up to `MAX_COPS`. They stop punching below `BUST_HEALTH` and arrest you instead.
+Cops jog at the player's jog speed (the fat sheriff at 0.85 of it), so you can outrun them by sprinting (`PLAYER_SPEED * 1.4`). At 1 star you get 1 cop, up to `MAX_COPS`. They stop punching below `BUST_HEALTH` and arrest you instead.
 
 | Name | Value | File | What it does |
 |---|---|---|---|
@@ -226,12 +226,14 @@ Cops jog at the player's jog speed, so you can outrun them by sprinting (`PLAYER
 | COPS_PER_STAR | 1 | js/police.js | Cops wanted per whole star, capped by `MAX_COPS`. |
 | COP_SPAWN_GAP | 0.6 | js/police.js | Seconds between two cop spawns, so they arrive one by one. |
 | COP_REACH | 40 | js/police.js | How close a cop must be to punch or to start a bust (units). |
-| COP_HP | 3 | js/police.js | Cop hit points. A fist takes three hits; a bat, bottle or pistol takes two. |
+| COP_HP | 100 | js/police.js | Hit points of a normal (helmet) cop, on the same scale as a street person (50). |
+| FAT_COP_HP | 120 | js/police.js | Hit points of the fat sheriff (cop body 1). Every cop spawn passes its HP explicitly. |
+| COP_VARIANT_SPEED | [1, 0.85] | js/police.js | Speed factor per cop body: helmet cop 1, fat sheriff 0.85. Scales his chase and leave speed and his jog/walk clip speed, so the feet do not slide. Same hitbox and reach. |
 | BUST_TIME | 3 | js/police.js | Seconds a cop must stay in reach, with your health below 30, to arrest you. The timer resets if they lose you. |
 | BUST_HEALTH | 30 | js/police.js | Below this health, cops stop punching and try to arrest you instead. |
 | BUST_CASH_LOSS | 0.5 | js/police.js | Fraction of cash lost on a bust (rounded down). All stock is lost too. |
 | OFFSCREEN_MARGIN | 80 | js/police.js | Extra distance past the visible area where cops spawn and despawn, in units. |
-| COP_COWBOY_CHANCE | 0.15 | js/police.js | Share of cops that spawn as the cowboy-hat cop (`cop_v2f_vera1`). The rest are the normal helmet cop (`cop_v1d_vera1`). 0 = never, 1 = always. Both bodies are in `COP_MODELS` in js/characters.js and keep their own colors. |
+| COP_COWBOY_CHANCE | 0.07 | js/police.js | Share of cops that spawn as the fat sheriff with the cowboy hat (`cop_v2f_fat2_star`). The rest are the normal helmet cop (`cop_v1d_polish_star`). 0 = never, 1 = always. Both bodies are in `COP_MODELS` in js/characters.js and keep their own colors. |
 
 ### Cop cars and roadblocks (owner: Loke)
 
@@ -438,8 +440,8 @@ Juice only. These do not change damage, range, fire rate, or ammo. `dsDebug.feel
 
 | Name | Value | File | What it does |
 |---|---|---|---|
-| PED_HP | 2 | js/pedestrians.js | Starting hit points. A fist takes two hits; a bat, pistol, bottle, or a fast car takes one. |
-| KILL_DAMAGE | 2 | js/pedestrians.js | Damage used when a hit does not pass its own amount (bat, pistol, bottle, run-over). |
+| PED_HP | 50 | js/pedestrians.js | Starting hit points for a street person (cops use COP_HP 100). |
+| KILL_DAMAGE | 100 | js/pedestrians.js | Damage used when hurt() is not given an amount (run-over fallback if the ragdoll fails). |
 | PANIC_RANGE | 900 | js/pedestrians.js | How far a gunshot scare reaches, in units (almost 19 tiles). |
 | PANIC_TIME | 6 | js/pedestrians.js | Seconds those people sprint away after a scare. |
 | CROWD | 1200 | js/pedestrians.js | How many pedestrian slots the island keeps in the simulation. |

@@ -237,7 +237,7 @@ test("a wreck is removed after 30 seconds, or sooner if the player is far away",
 
 test("the blast hurts people inside 60 units with kill damage", () => {
   assert.equal(BLAST_RADIUS, 60);
-  assert.equal(BLAST_DAMAGE, 2);
+  assert.equal(BLAST_DAMAGE, 100);
   const hurt = [];
   const peds = {
     targets() {

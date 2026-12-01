@@ -226,11 +226,11 @@ const MAG = 12;
 const SHOT_TIME = 0.2;
 // Six tiles. Shots farther than this do not hit a person or leave a mark on a car.
 const PISTOL_RANGE = 288;
-const PISTOL_DAMAGE = 2;
-const BAT_DAMAGE = 2;
-const BOTTLE_DAMAGE = 2;
-// One punch leaves a pedestrian standing; a second punch drops them.
-const PUNCH_DAMAGE = 1;
+export const PISTOL_DAMAGE = 35;
+export const BAT_DAMAGE = 34;
+export const BOTTLE_DAMAGE = 34;
+// A jab or cross; the hook uses HOOK_DAMAGE_MULT on top of this.
+export const PUNCH_DAMAGE = 17;
 // Long enough for the forearm recoil to read, short enough to retrigger on the next shot.
 const SHOT_POSE = 0.4;
 const RELOAD_TIME = 1.67;

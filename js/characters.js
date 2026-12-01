@@ -34,13 +34,15 @@ export const PED_MODELS = [
   "../06 Player Character/Modular/women_Punk_night6_bare_v2_UAL.glb",
   "../06 Player Character/Modular/women_Punk_night6_bare_v2_brown_UAL.glb",
 ];
-// Cop bodies: Vera's dusty police, approved by Ted. Index 0 is the normal
-// cop with the helmet, index 1 the cowboy-hat cop (police.js picks one per
-// cop, see COP_COWBOY_CHANCE). Cops keep the files' own colors and dust;
-// they are not recolored like the crowd.
+// Cop bodies: Blenda's polished builds of Vera's dusty police (bigger chest
+// star), test approved by Ted. Index 0 is the normal cop with the helmet,
+// index 1 the fat sheriff with the cowboy hat (police.js picks one per cop,
+// see COP_COWBOY_CHANCE; its speed and HP are COP_VARIANT_SPEED/HP). Cops keep
+// the files' own colors and dust; they are not recolored like the crowd.
+// The older cop_v1d_vera1 / cop_v2f_vera1 files stay in the folder.
 export const COP_MODELS = [
-  "../06 Player Character/Modular/cop_v1d_vera1_UAL.glb",
-  "../06 Player Character/Modular/cop_v2f_vera1_UAL.glb",
+  "../06 Player Character/Modular/cop_v1d_polish_star_UAL.glb",
+  "../06 Player Character/Modular/cop_v2f_fat2_star_UAL.glb",
 ];
 // Bat_Shoulder, Bat_Hang and Bat_Swing on the UAL skeleton (clips only).
 export const BAT_CLIPS_MODEL = "../06 Player Character/Modular/ual-bat.glb";

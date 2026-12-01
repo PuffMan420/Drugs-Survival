@@ -8,7 +8,7 @@
 // like the pistol and the SMG instead of lying on its side.
 
 export const SHOTGUN_PELLETS = 5;
-export const SHOTGUN_PELLET_DAMAGE = 1;
+export const SHOTGUN_PELLET_DAMAGE = 10;
 export const SHOTGUN_RANGE = 144;
 // Widest angle a pellet can leave the aim line, in degrees.
 export const SHOTGUN_SPREAD_DEG = 20;

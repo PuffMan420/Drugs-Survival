@@ -7,7 +7,7 @@
 // knuckles), mesh -Y to hand +X (grip down through the fist toward the pinky,
 // like the pistol) and mesh +X to hand +Z.
 
-export const SMG_DAMAGE = 1;
+export const SMG_DAMAGE = 15;
 export const SMG_RANGE = 240;
 export const SMG_FIRE_RATE = 12;
 export const SMG_MAG = 20;

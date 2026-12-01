@@ -22,9 +22,9 @@ export const FIRE_HP = 20;
 // Seconds a wreck stays, then it is removed. Also removed if the player is this far away.
 export const WRECK_LIFE = 30;
 export const WRECK_DESPAWN = 1120;
-// Explosion: kill-damage (same as a bat or pistol) to people this close.
+// Explosion: one-shot damage to people this close. Not used against cars.
 export const BLAST_RADIUS = 60;
-export const BLAST_DAMAGE = 2;
+export const BLAST_DAMAGE = 100;
 // How many recycled sprites are allowed at once. Keep this small for frame rate.
 export const SMOKE_POOL = 20;
 export const FIRE_POOL = 12;

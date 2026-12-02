@@ -33,6 +33,7 @@ import { guardBloomPass } from "./bloom-guard.js";
 import {
   AO_SKIP_LAYER,
   CAMERA_ANGLE,
+  CAMERA_FOV,
   CAMERA_RADIUS,
   CAMERA_TURN_HOLD,
   CAMERA_TURN_MAX,
@@ -45,6 +46,7 @@ import {
   GROUND_H,
   VIEW_EASE,
   GROUND_W,
+  OLD_CAMERA_RADIUS,
   PLAYER_SIZE,
   TILE,
 } from "./constants.js";
@@ -131,6 +133,15 @@ const LAMBERT = Math.PI;
 const DAY_HAZE = 0xc6bba8;
 const FOG_NEAR = 2000;
 const FOG_FAR = 8000;
+// The fog distances above were tuned for a camera about 2988 units out. The camera now
+// sits much closer, so the fog starts this much sooner and the ground keeps the same haze.
+// main.js sets it each frame from the real camera distance.
+let fogPull = 0;
+// A normal lens sees the ground at the top and the edges of the screen much farther out than
+// the old telephoto lens did. Everything that spawns, hides or shadows by "what is on screen"
+// uses the framed size times these, so the top of the screen is not empty or unshadowed.
+const SCREEN_REACH_X = 1.4;
+const SCREEN_REACH_Z = 1.6;
 // Full shadow still leaves the hemisphere. This scales that fill down in
 // shadow only, so sunlit ground stays put and the cast reads darker.
 const SHADOW_FILL = 0.45;
@@ -307,16 +318,23 @@ function screenMove(ix, iz) {
   return cameraWish(ix, iz, cameraYaw);
 }
 
-function lockPixelProjection(camera, viewFor) {
+// Camera distance from the player. The frame half-height at the player is spanH * view / 2,
+// and a CAMERA_FOV lens sees that much from radius * tan(CAMERA_FOV / 2) away (times CAMERA_PLAYER_FIT).
+// view is FOOT_VIEW on foot and CAR_VIEW in a car, eased, so the camera glides in and out.
+function cameraRadius(camera) {
+  return CAMERA_RADIUS * (spanH / GROUND_H) * playView(camera);
+}
+
+function lockPixelProjection(camera) {
   const apply = () => {
-    // The center ray is CAMERA_RADIUS long and meets the ground at the player.
-    // viewFor widens that frame: 5% on foot, 20% in a car, eased over 2 seconds.
-    const view = viewFor();
-    const scale = (camera.near / CAMERA_RADIUS) * view;
-    let left = (-spanW / 2) * scale;
-    let right = (spanW / 2) * scale;
-    let top = (spanH / 2) * scale;
-    let bottom = (-spanH / 2) * scale;
+    // A plain symmetric lens. The aspect is the framed ground's, so a touch screen that
+    // crops the frame still gets its own width.
+    camera.fov = CAMERA_FOV;
+    camera.aspect = spanW / spanH;
+    let top = camera.near * Math.tan((CAMERA_FOV / 2) * Math.PI / 180);
+    let bottom = -top;
+    let right = top * camera.aspect;
+    let left = -right;
     // TAA jitters by a fraction of a pixel. Honor that offset, or the samples stack in place.
     const offset = camera.view;
     if (offset && offset.enabled) {
@@ -540,8 +558,8 @@ function applySky(sample, sun, hemi, renderer, scene) {
   hemi.groundColor.setRGB(sample.hemiGroundR, sample.hemiGroundG, sample.hemiGroundB, SRGBColorSpace);
   hemi.intensity = LAMBERT * sample.hemiIntensity;
   scene.fog.color.setRGB(sample.fogR, sample.fogG, sample.fogB, SRGBColorSpace);
-  scene.fog.near = sample.fogNear;
-  scene.fog.far = sample.fogFar;
+  scene.fog.near = sample.fogNear - fogPull;
+  scene.fog.far = sample.fogFar - fogPull;
   renderer.setClearColor(scene.fog.color, 1);
   if (fxOn) renderer.toneMappingExposure = sample.exposure;
   if (sun.shadow.camera.far !== sample.shadowFar) {
@@ -852,16 +870,19 @@ async function start() {
     if (traffic.setLampGlow) traffic.setLampGlow(sky.lampEmissive);
   }
   const minimap = createMinimap(map, ISLAND_JUMPS, savedLayout.pieces);
-  const camera = new PerspectiveCamera(15, GROUND_W / GROUND_H, NEAR, FAR);
+  const camera = new PerspectiveCamera(CAMERA_FOV, GROUND_W / GROUND_H, NEAR, FAR);
   // Screen up starts as north. Spherical phi is measured from +Y, so this up is
   // perpendicular to a view aimed CAMERA_ANGLE off straight down. placeCamera
   // turns that up with cameraYaw. Yaw 0 leaves it north.
   const lookPhi = lookPreview ? (lookPreview.degrees * Math.PI) / 180 : CAMERA_ANGLE;
-  const lookRadius = lookPreview ? previewRadius(lookPhi, CAMERA_RADIUS, CAMERA_ANGLE) : CAMERA_RADIUS;
+  const lookRadiusFor = () => {
+    const radius = cameraRadius(camera);
+    return lookPreview ? previewRadius(lookPhi, radius, CAMERA_ANGLE) : radius;
+  };
   const tiltUp = Math.sin(lookPhi);
   const tiltNorth = Math.cos(lookPhi);
   camera.up.set(0, tiltUp, -tiltNorth);
-  lockPixelProjection(camera, () => playView(camera));
+  lockPixelProjection(camera);
   shownCamera = camera;
   const cameraTarget = new Vector3();
   function placeCamera(x, z) {
@@ -869,7 +890,9 @@ async function start() {
     const cos = Math.cos(cameraYaw);
     camera.userData.yaw = cameraYaw;
     camera.up.set(-Math.cos(lookPhi) * sin, Math.sin(lookPhi), -Math.cos(lookPhi) * cos);
-    camera.position.setFromSphericalCoords(lookRadius, lookPhi, cameraYaw);
+    const radius = lookRadiusFor();
+    fogPull = Math.max(0, OLD_CAMERA_RADIUS - radius);
+    camera.position.setFromSphericalCoords(radius, lookPhi, cameraYaw);
     cameraTarget.set(x, 0, z);
     camera.position.add(cameraTarget);
     camera.lookAt(cameraTarget);
@@ -1459,7 +1482,10 @@ async function start() {
     let coverH = spanH;
     let camX = frameCenter(snappedX, halfW, city.mapW);
     let camZ = frameCenter(snappedZ, halfH, city.mapH);
-    copCars.update(step, halfW, halfH);
+    // What the camera can see on the ground reaches past the framed size with a normal lens.
+    const reachHalfW = halfW * SCREEN_REACH_X;
+    const reachHalfH = halfH * SCREEN_REACH_Z;
+    copCars.update(step, reachHalfW, reachHalfH);
     traffic.update(step, camX, camZ, player.x, player.z);
     // A moving car can roll over the square after the step above.
     if (!drive.driving) {
@@ -1475,7 +1501,7 @@ async function start() {
     camX = frameCenter(snappedX, halfW, city.mapW);
     camZ = frameCenter(snappedZ, halfH, city.mapH);
     stepCameraYaw(realDt, player.x - previousX, player.z - previousZ);
-    const cover = frameCover(halfW, halfH, cameraYaw);
+    const cover = frameCover(reachHalfW, reachHalfH, cameraYaw);
     reachX = cover.x;
     reachZ = cover.z;
     coverW = view > 0 ? (cover.x * 2) / view : spanW;
@@ -1535,7 +1561,7 @@ async function start() {
     }
     if (vitalStep.readyToRespawn) respawnAtSpawn();
     stepWanted(wanted, realDt, police.inSight());
-    if (police.update(step, halfW, halfH)) copCars.clear();
+    if (police.update(step, reachHalfW, reachHalfH)) copCars.clear();
     pedestrians.update(step, player.x, player.z, coverW, coverH);
     stepEconomy(economy, realDt);
     supplier.update(realDt);

@@ -71,10 +71,10 @@ export {
 // Standing (bind pose) height in car units, sole to crown. This is what the
 // old player measured in game (sedan 71 long), so punch reach, sell range
 // and car hits keep their tuning.
-export const CHARACTER_HEIGHT = 37.35;
+export const CHARACTER_HEIGHT = 31; // was 37.35
 // Extra width and depth on every fitted figure (player, pedestrians, cops).
 // Height stays CHARACTER_HEIGHT; X and Z are multiplied by this after the height fit.
-export const CHARACTER_WIDTH_SCALE = 1.30;
+export const CHARACTER_WIDTH_SCALE = 1.20; // was 1.30
 
 export const RIGHT_HAND = "hand_r";
 // Pistol, bottle and bat offsets were tuned in the old hand's frame: +Y wrist

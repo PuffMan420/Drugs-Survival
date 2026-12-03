@@ -2,25 +2,20 @@
 
 Read this at the start of every chat. These rules always apply, even if a prompt forgets them.
 
-## Where and how we work
+## Golden rules (from Ted)
 
-- We build Drugs Survival locally. All files are in `C:\Drugs Survival Dev`. Look there first.
-- Continue the existing project; never start over.
-- Stay on `main`. Never create branches (no `cursor/` branches), never open pull requests, never rebase or rewrite Git history, never force-push.
-- Do not commit or push unless Ted says so in this chat. Ted tests first.
-- Use one agent per task. Do not start helper or parallel agents unless Ted asks.
-- If an approach fails twice, stop and tell Ted what failed.
-- Never delete files, move asset folders, or install paid tools without Ted's OK. Keep original assets intact and save edited versions as new files.
-- Read-only folders: `06 Player Character\Kaykit all i need` and `assets\new stuff`.
-- Every file that committed code imports must also be committed.
+1. Only Ted makes rules. Bots can suggest them.
+2. Nothing goes live until Ted says so.
+3. Check the existing code first, including whether it's already built, and don't guess.
+4. Don't say it works or it's done unless you ran it, or Ted confirmed it.
+5. Make the smallest change that works, one job at a time, and the game must still start after each change.
+6. Don't touch files, game numbers or mechanics nobody asked about.
+7. Ask Ted before deleting or moving files.
+8. When you're done, list what changed and how to test it. One owner per area, so two bots never edit the same files at once.
 
-## Talking to Ted
+Ted's permission: full access to Ted's PC for anything that benefits the game (rule 7 still applies). Max 10 rules; only Ted adds more.
 
-- English only, in replies, code comments and docs.
-- Ted is a beginner and dyslexic. Use short, simple sentences. Never ask him to edit a line himself; give finished text or do it.
-- Ask one question at a time, with options A, B, C and Other.
-- Separate clearly what you tested, what you assume and what you do not know. Never claim something works without testing it.
-- Every visual choice (how characters, cops, cars, colors, HUD look) is Ted's decision. Ask before it goes in the game.
+All game files are in `C:\Drugs Survival Dev`.
 
 ## Game facts
 
@@ -33,7 +28,6 @@ Read this at the start of every chat. These rules always apply, even if a prompt
 ## Testing
 
 - Test in the local game from the normal gameplay camera. Check that walking, weapons, driving, the map and the start menu still work, with no errors in the browser console.
-- Do not ask Ted to measure FPS.
 
 ## Graphics
 

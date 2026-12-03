@@ -16,7 +16,8 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 // The player stays on MainCharacter_v1_medium_leaf_v3. Crowd uses the casual
 // modular files, the concept models, and the added style7 street gangster men
 // plus style6 v2 bare-leg night women (multi-head files; one head is picked
-// per prototype before merge) and the purple pimp (single assembled outfit).
+// per prototype before merge) and rare pedestrians such as the purple pimp,
+// who keep the file's own materials, colors and parts (see RARE_PED_MODELS).
 // Cops stay on their own files.
 export const PLAYER_MODEL = "../06 Player Character/Main Character/MainCharacter_v1_medium_leaf_v3.glb";
 export const PED_MODELS = [
@@ -69,6 +70,12 @@ export {
   meshNames,
   pickCharacterVariant,
 } from "./character-variants.js";
+export {
+  RARE_PED_MODELS,
+  displayedPedColor,
+  isRarePedModel,
+  pedModelTreatment,
+} from "./rare-peds.js";
 
 // Standing (bind pose) height in car units, sole to crown. This is what the
 // old player measured in game (sedan 71 long), so punch reach, sell range

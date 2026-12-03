@@ -21,6 +21,7 @@ import {
   matteMaterials,
   mergeFigure,
   modelUrl,
+  pedModelTreatment,
   pickCharacterVariant,
 } from "./characters.js";
 import { dropHeadScaleTracks, shrinkHead } from "./head-scale.js";
@@ -287,15 +288,26 @@ function figureMaterial() {
   });
 }
 
-function prepareTemplate(gltf, variant) {
+function prepareTemplate(gltf, variant, rare = false) {
   // Variant files are cloned so each head/pants mix can strip parts without
   // changing the loaded scene. Single-head files keep the scene itself.
-  const model = variant ? cloneSkeleton(gltf.scene) : gltf.scene;
-  applyCharacterVariant(model, variant);
-  matteMaterials(model);
-  const figure = mergeFigure(model, figureMaterial());
-  figure.castShadow = true;
-  figure.receiveShadow = true;
+  // Rare files are also cloned so fit/shadow flags do not mutate the load.
+  const model = (variant || rare) ? cloneSkeleton(gltf.scene) : gltf.scene;
+  if (!rare) {
+    applyCharacterVariant(model, variant);
+    matteMaterials(model);
+    const figure = mergeFigure(model, figureMaterial());
+    figure.castShadow = true;
+    figure.receiveShadow = true;
+  } else {
+    // Keep authored materials and parts, including gold metal/roughness.
+    model.traverse((obj) => {
+      if (!obj.isMesh && !obj.isSkinnedMesh) return;
+      obj.castShadow = true;
+      obj.receiveShadow = true;
+      obj.frustumCulled = false;
+    });
+  }
   fitCharacter(model);
   // Same order as the player: the height fit has already run.
   shrinkHead(model);
@@ -414,27 +426,41 @@ export async function createPedestrians(scene, map, pieces = [], feetAt = null, 
   // A file+variant pair is prepared once and shared; each prototype still
   // has its own pool.
   const prepared = new Map();
-  function templateFor(gltf, variant) {
-    const key = `${gltf.scene.uuid}:${variant ? JSON.stringify(variant) : ""}`;
-    if (!prepared.has(key)) prepared.set(key, prepareTemplate(gltf, variant));
+  function templateFor(gltf, variant, rare) {
+    const key = `${gltf.scene.uuid}:${rare ? "rare" : (variant ? JSON.stringify(variant) : "")}`;
+    if (!prepared.has(key)) prepared.set(key, prepareTemplate(gltf, variant, rare));
     return prepared.get(key);
   }
   const crowdEntries = [];
   for (const path of pedPaths) {
     const gltf = loadedOf(path);
+    const treatment = pedModelTreatment(path);
+    if (treatment.rare) {
+      // One prototype per rare file, so the spawn share stays one slot.
+      crowdEntries.push({ gltf, variant: null, path, variantIndex: 0, rare: true });
+      continue;
+    }
     const options = characterVariantOptions(gltf.scene);
     const count = characterVariantCount(options);
     for (let index = 0; index < count; index += 1) {
-      crowdEntries.push({ gltf, variant: pickCharacterVariant(options, index), path, variantIndex: index });
+      crowdEntries.push({ gltf, variant: pickCharacterVariant(options, index), path, variantIndex: index, rare: false });
     }
   }
   const entries = [
     ...crowdEntries,
-    ...copPaths.map((path) => ({ gltf: loadedOf(path), variant: null, path, variantIndex: 0 })),
+    ...copPaths.map((path) => ({ gltf: loadedOf(path), variant: null, path, variantIndex: 0, rare: false })),
   ];
   const prototypes = entries.map((entry) => {
-    const template = templateFor(entry.gltf, entry.variant);
-    return { template, clips, material: bodyMesh(template).material, path: entry.path, variant: entry.variant };
+    const rare = Boolean(entry.rare);
+    const template = templateFor(entry.gltf, entry.variant, rare);
+    return {
+      template,
+      clips,
+      material: rare ? null : bodyMesh(template).material,
+      path: entry.path,
+      variant: entry.variant,
+      rare,
+    };
   });
   const crowdKinds = crowdEntries.length;
   // prototypes[] index of the first cop body (COP_MODELS in js/characters.js).
@@ -452,7 +478,7 @@ export async function createPedestrians(scene, map, pieces = [], feetAt = null, 
     const calm = unitHash(index + 19) < 0.3 ? "jog" : "walk";
     people.push({
       proto,
-      look: PED_LOOKS[pedLookIndex(index + 3)],
+      look: prototypes[proto].rare ? null : PED_LOOKS[pedLookIndex(index + 3)],
       vary: 0.85 + unitHash(index + 11) * 0.3,
       salt: index + 3,
       hp: PED_HP,
@@ -484,11 +510,26 @@ export async function createPedestrians(scene, map, pieces = [], feetAt = null, 
       };
       live.actions = bindActions(live.mixer, prototype.clips);
     }
-    const mesh = bodyMesh(live.model);
     // A cop has no look: it keeps the file's own colors and dust.
-    mesh.material = ped.look ? sharedClothMaterial(prototype.material, ped.look) : prototype.material;
-    mesh.castShadow = true;
-    mesh.receiveShadow = true;
+    // A rare pedestrian also has no look and keeps authored materials.
+    if (ped.look) {
+      const mesh = bodyMesh(live.model);
+      mesh.material = sharedClothMaterial(prototype.material, ped.look);
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+    } else if (prototype.material) {
+      const mesh = bodyMesh(live.model);
+      mesh.material = prototype.material;
+      mesh.castShadow = true;
+      mesh.receiveShadow = true;
+    } else {
+      live.model.traverse((obj) => {
+        if (!obj.isMesh && !obj.isSkinnedMesh) return;
+        obj.castShadow = true;
+        obj.receiveShadow = true;
+        obj.frustumCulled = false;
+      });
+    }
     for (const name of GAITS) {
       const action = live.actions[name];
       action.enabled = true;
@@ -701,23 +742,35 @@ export async function createPedestrians(scene, map, pieces = [], feetAt = null, 
     live.actions.hitHead.setEffectiveWeight(0);
   }
 
-  function figureOf(ped) {
-    if (!ped.live) return null;
-    return ped.live.model.getObjectByName("figure");
+  function figureMeshes(ped) {
+    if (!ped.live) return [];
+    const figure = ped.live.model.getObjectByName("figure");
+    if (figure) return [figure];
+    const meshes = [];
+    ped.live.model.traverse((obj) => {
+      if (obj.isMesh || obj.isSkinnedMesh) meshes.push(obj);
+    });
+    return meshes;
   }
 
   function restoreFlash(ped) {
-    const mesh = figureOf(ped);
-    if (mesh && ped.flashSaved && mesh.material === flashWhite) mesh.material = ped.flashSaved;
+    const saved = ped.flashSaved;
+    if (saved) {
+      for (const { mesh, material } of saved) {
+        if (mesh.material === flashWhite) mesh.material = material;
+      }
+    }
     ped.flashSaved = null;
     ped.flashLeft = 0;
   }
 
   function flashPed(ped) {
-    const mesh = figureOf(ped);
-    if (!mesh) return;
-    if (mesh.material !== flashWhite) ped.flashSaved = mesh.material;
-    mesh.material = flashWhite;
+    const meshes = figureMeshes(ped);
+    if (!meshes.length) return;
+    if (!ped.flashSaved) {
+      ped.flashSaved = meshes.map((mesh) => ({ mesh, material: mesh.material }));
+    }
+    for (const mesh of meshes) mesh.material = flashWhite;
     ped.flashLeft = HIT_FLASH_TIME;
   }
 

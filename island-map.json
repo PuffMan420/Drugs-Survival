@@ -1989,24 +1989,6 @@
     },
     {
       "kit": "roads",
-      "file": "road-straight-stop.glb",
-      "x": 62,
-      "z": 218,
-      "turn": 0,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "roads",
-      "file": "road-intersection-3.glb",
-      "x": 66,
-      "z": 217,
-      "turn": 3,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "roads",
       "file": "road-intersection-3.glb",
       "x": 82,
       "z": 218,
@@ -8550,15 +8532,6 @@
     },
     {
       "kit": "roads",
-      "file": "road-straight-stop.glb",
-      "x": 370,
-      "z": 86,
-      "turn": 3,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "roads",
       "file": "road-straight-7.glb",
       "x": 370,
       "z": 94,
@@ -8589,15 +8562,6 @@
       "file": "road-straight-7.glb",
       "x": 370,
       "z": 106,
-      "turn": 1,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "roads",
-      "file": "road-straight-7.glb",
-      "x": 370,
-      "z": 110,
       "turn": 1,
       "scale": 1,
       "mirror": false
@@ -9731,7 +9695,7 @@
       "kit": "roads",
       "file": "road-straight-7.glb",
       "x": 66,
-      "z": 206,
+      "z": 218,
       "turn": 1,
       "scale": 1,
       "mirror": false
@@ -9740,17 +9704,8 @@
       "kit": "roads",
       "file": "road-straight-7.glb",
       "x": 66,
-      "z": 210,
-      "turn": 1,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "roads",
-      "file": "road-straight-stop.glb",
-      "x": 66,
       "z": 214,
-      "turn": 3,
+      "turn": 1,
       "scale": 1,
       "mirror": false
     },
@@ -20044,15 +19999,6 @@
     },
     {
       "kit": "ground",
-      "file": "asphalt-patched.glb",
-      "x": 80,
-      "z": 245,
-      "turn": 2,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "ground",
       "file": "asphalt-worn.glb",
       "x": 70,
       "z": 246,
@@ -22079,16 +22025,6 @@
       "mirror": false
     },
     {
-      "kit": "kaykit-props",
-      "file": "car_hatchback.glb",
-      "x": 78.947,
-      "z": 235.115,
-      "turn": 0,
-      "scale": 0.75,
-      "mirror": false,
-      "yaw": 0.267
-    },
-    {
       "kit": "retro",
       "file": "road-asphalt-center.glb",
       "x": 79,
@@ -23941,16 +23877,6 @@
       "mirror": false
     },
     {
-      "kit": "kaykit-props",
-      "file": "car_stationwagon.glb",
-      "x": 78.736,
-      "z": 210.917,
-      "turn": 1,
-      "scale": 0.75,
-      "mirror": false,
-      "yaw": 1.571
-    },
-    {
       "kit": "ground",
       "file": "tiny-grass-12.glb",
       "x": 77,
@@ -24268,16 +24194,6 @@
       "turn": 1,
       "scale": 0.25,
       "mirror": false
-    },
-    {
-      "kit": "kaykit-props",
-      "file": "car_hatchback.glb",
-      "x": 78.947,
-      "z": 212.115,
-      "turn": 0,
-      "scale": 0.75,
-      "mirror": false,
-      "yaw": 0.267
     },
     {
       "kit": "retro",
@@ -24671,16 +24587,6 @@
       "mirror": false
     },
     {
-      "kit": "kaykit-props",
-      "file": "car_stationwagon.glb",
-      "x": 78.736,
-      "z": 224.917,
-      "turn": 1,
-      "scale": 0.75,
-      "mirror": false,
-      "yaw": 1.571
-    },
-    {
       "kit": "ground",
       "file": "tiny-grass-12.glb",
       "x": 87,
@@ -25016,16 +24922,6 @@
       "turn": 3,
       "scale": 1,
       "mirror": false
-    },
-    {
-      "kit": "kaykit-props",
-      "file": "car_stationwagon.glb",
-      "x": 85.264,
-      "z": 221.083,
-      "turn": 3,
-      "scale": 0.75,
-      "mirror": false,
-      "yaw": 4.713
     },
     {
       "kit": "ground",
@@ -25365,16 +25261,6 @@
       "mirror": false
     },
     {
-      "kit": "kaykit-props",
-      "file": "car_stationwagon.glb",
-      "x": 85.264,
-      "z": 228.083,
-      "turn": 3,
-      "scale": 0.75,
-      "mirror": false,
-      "yaw": 4.713
-    },
-    {
       "kit": "ground",
       "file": "tiny-grass-12.glb",
       "x": 87,
@@ -25712,16 +25598,6 @@
       "mirror": false
     },
     {
-      "kit": "kaykit-props",
-      "file": "car_stationwagon.glb",
-      "x": 85.264,
-      "z": 235.083,
-      "turn": 3,
-      "scale": 0.75,
-      "mirror": false,
-      "yaw": 4.713
-    },
-    {
       "kit": "ground",
       "file": "tiny-grass-12.glb",
       "x": 88,
@@ -26005,33 +25881,6 @@
     {
       "kit": "ground",
       "file": "tiny-grass-12.glb",
-      "x": 94,
-      "z": 249,
-      "turn": 2,
-      "scale": 3,
-      "mirror": false
-    },
-    {
-      "kit": "ground",
-      "file": "tiny-grass-12.glb",
-      "x": 94,
-      "z": 247,
-      "turn": 1,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "ground",
-      "file": "tiny-grass-04.glb",
-      "x": 93,
-      "z": 247,
-      "turn": 1,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "ground",
-      "file": "tiny-grass-12.glb",
       "x": 92,
       "z": 245,
       "turn": 3,
@@ -26043,15 +25892,6 @@
       "file": "tiny-grass-12.glb",
       "x": 93,
       "z": 245,
-      "turn": 0,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "ground",
-      "file": "tiny-grass-03.glb",
-      "x": 95,
-      "z": 247,
       "turn": 0,
       "scale": 1,
       "mirror": false
@@ -26089,15 +25929,6 @@
       "x": 95,
       "z": 244,
       "turn": 3,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "ground",
-      "file": "tiny-grass-03.glb",
-      "x": 92,
-      "z": 247,
-      "turn": 1,
       "scale": 1,
       "mirror": false
     },
@@ -26168,8 +25999,8 @@
     {
       "kit": "citypack",
       "file": "fence.glb",
-      "x": 91.509,
-      "z": 247.207,
+      "x": 95.519,
+      "z": 246.519,
       "turn": 3,
       "scale": 0.25,
       "mirror": false
@@ -26185,29 +26016,11 @@
     },
     {
       "kit": "textured-low",
-      "file": "building_1Story_GableRoof__busted-beige.glb",
-      "x": 94,
-      "z": 249,
-      "turn": 1,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "textured-low",
       "file": "building_1Story_GableRoof__pale-green-gray.glb",
       "x": 94,
       "z": 245,
       "turn": 1,
       "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "citypack",
-      "file": "fence.glb",
-      "x": 91.501,
-      "z": 248.816,
-      "turn": 1,
-      "scale": 0.25,
       "mirror": false
     },
     {
@@ -26258,11 +26071,12 @@
     {
       "kit": "citypack",
       "file": "fence.glb",
-      "x": 95.222,
-      "z": 246.881,
+      "x": 95.189,
+      "z": 246.87,
       "turn": 2,
       "scale": 0.25,
-      "mirror": false
+      "mirror": false,
+      "yaw": 6.283
     },
     {
       "kit": "citypack",
@@ -26301,43 +26115,6 @@
       "z": 250.486,
       "turn": 2,
       "scale": 0.25,
-      "mirror": false
-    },
-    {
-      "kit": "retro",
-      "file": "road-asphalt-center.glb",
-      "x": 92,
-      "z": 249,
-      "turn": 3,
-      "scale": 0.25,
-      "mirror": false
-    },
-    {
-      "kit": "retro",
-      "file": "road-asphalt-center.glb",
-      "x": 92,
-      "z": 250,
-      "turn": 3,
-      "scale": 0.25,
-      "mirror": false
-    },
-    {
-      "kit": "kaykit-props",
-      "file": "car_hatchback.glb",
-      "x": 91.949,
-      "z": 249.884,
-      "turn": 3,
-      "scale": 0.75,
-      "mirror": false,
-      "yaw": 2.844
-    },
-    {
-      "kit": "ground",
-      "file": "tiny-grass-04.glb",
-      "x": 92,
-      "z": 248,
-      "turn": 3,
-      "scale": 1,
       "mirror": false
     },
     {
@@ -26667,16 +26444,6 @@
       "turn": 1,
       "scale": 0.25,
       "mirror": false
-    },
-    {
-      "kit": "kaykit-props",
-      "file": "car_hatchback.glb",
-      "x": 95.184,
-      "z": 237.25,
-      "turn": 0,
-      "scale": 0.75,
-      "mirror": false,
-      "yaw": -0.801
     },
     {
       "kit": "ground",
@@ -27353,16 +27120,6 @@
       "mirror": false
     },
     {
-      "kit": "kaykit-props",
-      "file": "car_stationwagon.glb",
-      "x": 94.736,
-      "z": 233.917,
-      "turn": 1,
-      "scale": 0.75,
-      "mirror": false,
-      "yaw": 1.571
-    },
-    {
       "kit": "ground",
       "file": "tiny-grass-12.glb",
       "x": 103,
@@ -27680,16 +27437,6 @@
       "turn": 3,
       "scale": 0.25,
       "mirror": false
-    },
-    {
-      "kit": "kaykit-props",
-      "file": "car_hatchback.glb",
-      "x": 101.053,
-      "z": 250.885,
-      "turn": 2,
-      "scale": 0.75,
-      "mirror": false,
-      "yaw": 3.409
     },
     {
       "kit": "retro",
@@ -28083,34 +27830,6 @@
       "mirror": false
     },
     {
-      "kit": "kaykit-props",
-      "file": "car_stationwagon.glb",
-      "x": 101.264,
-      "z": 237.083,
-      "turn": 3,
-      "scale": 0.75,
-      "mirror": false,
-      "yaw": 4.713
-    },
-    {
-      "kit": "ground",
-      "file": "tiny-grass-12.glb",
-      "x": 107,
-      "z": 241,
-      "turn": 0,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "ground",
-      "file": "tiny-grass-03.glb",
-      "x": 106,
-      "z": 243,
-      "turn": 1,
-      "scale": 1,
-      "mirror": false
-    },
-    {
       "kit": "citypack",
       "file": "fence.glb",
       "x": 105.493,
@@ -28177,15 +27896,6 @@
     {
       "kit": "citypack",
       "file": "fence.glb",
-      "x": 106.521,
-      "z": 242.865,
-      "turn": 2,
-      "scale": 0.25,
-      "mirror": false
-    },
-    {
-      "kit": "citypack",
-      "file": "fence.glb",
       "x": 105.498,
       "z": 238.485,
       "turn": 2,
@@ -28204,114 +27914,12 @@
       "yaw": 1.54
     },
     {
-      "kit": "citypack",
-      "file": "fence.glb",
-      "x": 108.543,
-      "z": 242.882,
-      "turn": 2,
-      "scale": 0.25,
-      "mirror": false
-    },
-    {
-      "kit": "citypack",
-      "file": "fence.glb",
-      "x": 109.222,
-      "z": 242.881,
-      "turn": 2,
-      "scale": 0.25,
-      "mirror": false
-    },
-    {
-      "kit": "citypack",
-      "file": "fence.glb",
-      "x": 109.493,
-      "z": 245.233,
-      "turn": 1,
-      "scale": 0.25,
-      "mirror": false,
-      "yaw": 1.54
-    },
-    {
-      "kit": "citypack",
-      "file": "fence.glb",
-      "x": 109.47,
-      "z": 246.136,
-      "turn": 1,
-      "scale": 0.25,
-      "mirror": false,
-      "yaw": 1.54
-    },
-    {
-      "kit": "citypack",
-      "file": "fence.glb",
-      "x": 109.125,
-      "z": 246.482,
-      "turn": 1,
-      "scale": 0.25,
-      "mirror": false,
-      "yaw": 3.142
-    },
-    {
-      "kit": "retro",
-      "file": "road-asphalt-center.glb",
-      "x": 110,
-      "z": 242,
-      "turn": 3,
-      "scale": 0.25,
-      "mirror": false
-    },
-    {
       "kit": "retro",
       "file": "road-asphalt-center.glb",
       "x": 107,
       "z": 240,
       "turn": 3,
       "scale": 0.25,
-      "mirror": false
-    },
-    {
-      "kit": "ground",
-      "file": "tiny-grass-04.glb",
-      "x": 106,
-      "z": 242,
-      "turn": 3,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "ground",
-      "file": "tiny-grass-12.glb",
-      "x": 106,
-      "z": 241,
-      "turn": 3,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "ground",
-      "file": "tiny-grass-12.glb",
-      "x": 107,
-      "z": 241,
-      "turn": 0,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "ground",
-      "file": "tiny-grass-04.glb",
-      "x": 108,
-      "z": 241,
-      "turn": 1,
-      "scale": 1,
-      "mirror": false
-    },
-    {
-      "kit": "ground",
-      "file": "tiny-grass-03.glb",
-      "x": 106,
-      "z": 243,
-      "turn": 1,
-      "scale": 1,
       "mirror": false
     },
     {
@@ -28370,38 +27978,11 @@
       "mirror": false
     },
     {
-      "kit": "textured-low",
-      "file": "building_1Story_GableRoof__pale-green-gray.glb",
-      "x": 107,
-      "z": 247,
-      "turn": 3,
-      "scale": 1,
-      "mirror": false
-    },
-    {
       "kit": "citypack",
       "file": "fence.glb",
       "x": 105.501,
       "z": 244.816,
       "turn": 1,
-      "scale": 0.25,
-      "mirror": false
-    },
-    {
-      "kit": "citypack",
-      "file": "fence.glb",
-      "x": 105.848,
-      "z": 242.861,
-      "turn": 2,
-      "scale": 0.25,
-      "mirror": false
-    },
-    {
-      "kit": "citypack",
-      "file": "fence.glb",
-      "x": 106.521,
-      "z": 242.865,
-      "turn": 2,
       "scale": 0.25,
       "mirror": false
     },
@@ -28416,72 +27997,6 @@
       "yaw": 1.54
     },
     {
-      "kit": "citypack",
-      "file": "fence.glb",
-      "x": 107.869,
-      "z": 242.88,
-      "turn": 2,
-      "scale": 0.25,
-      "mirror": false
-    },
-    {
-      "kit": "citypack",
-      "file": "fence.glb",
-      "x": 108.543,
-      "z": 242.882,
-      "turn": 2,
-      "scale": 0.25,
-      "mirror": false
-    },
-    {
-      "kit": "citypack",
-      "file": "fence.glb",
-      "x": 109.222,
-      "z": 242.881,
-      "turn": 2,
-      "scale": 0.25,
-      "mirror": false
-    },
-    {
-      "kit": "citypack",
-      "file": "fence.glb",
-      "x": 109.493,
-      "z": 245.233,
-      "turn": 1,
-      "scale": 0.25,
-      "mirror": false,
-      "yaw": 1.54
-    },
-    {
-      "kit": "citypack",
-      "file": "fence.glb",
-      "x": 109.47,
-      "z": 246.136,
-      "turn": 1,
-      "scale": 0.25,
-      "mirror": false,
-      "yaw": 1.54
-    },
-    {
-      "kit": "citypack",
-      "file": "fence.glb",
-      "x": 109.125,
-      "z": 246.482,
-      "turn": 1,
-      "scale": 0.25,
-      "mirror": false,
-      "yaw": 3.142
-    },
-    {
-      "kit": "citypack",
-      "file": "fence.glb",
-      "x": 108.442,
-      "z": 246.486,
-      "turn": 2,
-      "scale": 0.25,
-      "mirror": false
-    },
-    {
       "kit": "retro",
       "file": "road-asphalt-center.glb",
       "x": 106,
@@ -28497,15 +28012,6 @@
       "z": 240,
       "turn": 3,
       "scale": 0.25,
-      "mirror": false
-    },
-    {
-      "kit": "ground",
-      "file": "tiny-grass-04.glb",
-      "x": 106,
-      "z": 242,
-      "turn": 3,
-      "scale": 1,
       "mirror": false
     },
     {
@@ -28547,7 +28053,7 @@
     {
       "kit": "kaykit-low",
       "file": "building_E.glb",
-      "x": 119,
+      "x": 120,
       "z": 238,
       "turn": 2,
       "scale": 1,
@@ -28654,16 +28160,6 @@
       "scale": 0.75,
       "mirror": false,
       "yaw": -0.031
-    },
-    {
-      "kit": "kaykit-props",
-      "file": "car_sedan.glb",
-      "x": 79.244,
-      "z": 219.319,
-      "turn": 3,
-      "scale": 0.75,
-      "mirror": false,
-      "yaw": 5.513
     },
     {
       "kit": "kaykit-props",
@@ -31539,6 +31035,353 @@
       "turn": 3,
       "scale": 0.25,
       "mirror": false
+    },
+    {
+      "kit": "roads",
+      "file": "road-crossing-3.glb",
+      "x": 66,
+      "z": 206,
+      "turn": 1,
+      "scale": 1,
+      "mirror": false
+    },
+    {
+      "kit": "roads",
+      "file": "road-straight-2.glb",
+      "x": 66,
+      "z": 210,
+      "turn": 1,
+      "scale": 1,
+      "mirror": false
+    },
+    {
+      "kit": "commercial",
+      "file": "building-skyscraper-c-brown.glb",
+      "x": 375,
+      "z": 71,
+      "turn": 1,
+      "scale": 1,
+      "mirror": false
+    },
+    {
+      "kit": "commercial",
+      "file": "building-skyscraper-b-white-scuffed.glb",
+      "x": 375,
+      "z": 77,
+      "turn": 1,
+      "scale": 1,
+      "mirror": false
+    },
+    {
+      "kit": "commercial",
+      "file": "building-skyscraper-e-brown.glb",
+      "x": 375,
+      "z": 95,
+      "turn": 0,
+      "scale": 1,
+      "mirror": false
+    },
+    {
+      "kit": "roads",
+      "file": "road-straight-3.glb",
+      "x": 370,
+      "z": 86,
+      "turn": 1,
+      "scale": 1,
+      "mirror": false
+    },
+    {
+      "kit": "commercial",
+      "file": "building-skyscraper-e-white.glb",
+      "x": 316,
+      "z": 84,
+      "turn": 2,
+      "scale": 1,
+      "mirror": false
+    },
+    {
+      "kit": "citypack",
+      "file": "big-building.glb",
+      "x": 362,
+      "z": 141,
+      "turn": 2,
+      "scale": 3,
+      "mirror": false
+    },
+    {
+      "kit": "textured-low",
+      "file": "building_4Story_Center.glb",
+      "x": 387,
+      "z": 94,
+      "turn": 2,
+      "scale": 1.25,
+      "mirror": false
+    },
+    {
+      "kit": "textured-low",
+      "file": "building_4Story.glb",
+      "x": 384,
+      "z": 94,
+      "turn": 2,
+      "scale": 1.25,
+      "mirror": false
+    },
+    {
+      "kit": "textured-low",
+      "file": "building_3Story_Small.glb",
+      "x": 381.479,
+      "z": 93.825,
+      "turn": 2,
+      "scale": 1.5,
+      "mirror": false
+    },
+    {
+      "kit": "textured-low",
+      "file": "building_6Story_Stack.glb",
+      "x": 374,
+      "z": 82,
+      "turn": 3,
+      "scale": 1.5,
+      "mirror": false
+    },
+    {
+      "kit": "textured-low",
+      "file": "building_3Story_Balcony.glb",
+      "x": 381.427,
+      "z": 96.393,
+      "turn": 3,
+      "scale": 1.25,
+      "mirror": false
+    },
+    {
+      "kit": "textured-high",
+      "file": "building_6Story_Stack.glb",
+      "x": 374,
+      "z": 86,
+      "turn": 3,
+      "scale": 1.5,
+      "mirror": false
+    },
+    {
+      "kit": "textured-high",
+      "file": "building_4Story_Center.glb",
+      "x": 399,
+      "z": 125,
+      "turn": 3,
+      "scale": 1.75,
+      "mirror": false
+    },
+    {
+      "kit": "textured-high",
+      "file": "building_3Story_Balcony.glb",
+      "x": 399,
+      "z": 122,
+      "turn": 3,
+      "scale": 1.75,
+      "mirror": false
+    },
+    {
+      "kit": "textured-high",
+      "file": "building_3Story_Slim.glb",
+      "x": 399,
+      "z": 118,
+      "turn": 3,
+      "scale": 1.75,
+      "mirror": false
+    },
+    {
+      "kit": "textured-high",
+      "file": "building_2Story_Wide.glb",
+      "x": 363,
+      "z": 122,
+      "turn": 1,
+      "scale": 2,
+      "mirror": false
+    },
+    {
+      "kit": "textured-high",
+      "file": "building_4Story_Center.glb",
+      "x": 398,
+      "z": 109,
+      "turn": 3,
+      "scale": 1.75,
+      "mirror": false
+    },
+    {
+      "kit": "kaykit-low",
+      "file": "building_D_6f.glb",
+      "x": 375,
+      "z": 103,
+      "turn": 3,
+      "scale": 1.25,
+      "mirror": false
+    },
+    {
+      "kit": "kaykit-low",
+      "file": "building_A.glb",
+      "x": 375,
+      "z": 121,
+      "turn": 3,
+      "scale": 1,
+      "mirror": false
+    },
+    {
+      "kit": "kaykit-low",
+      "file": "building_A.glb",
+      "x": 375,
+      "z": 124,
+      "turn": 3,
+      "scale": 1,
+      "mirror": false
+    },
+    {
+      "kit": "kaykit-low",
+      "file": "building_D_8f.glb",
+      "x": 375,
+      "z": 109,
+      "turn": 3,
+      "scale": 1.25,
+      "mirror": false
+    },
+    {
+      "kit": "kaykit-low",
+      "file": "building_B.glb",
+      "x": 384,
+      "z": 86,
+      "turn": 0,
+      "scale": 1.25,
+      "mirror": false
+    },
+    {
+      "kit": "kaykit-low",
+      "file": "building_D_6f.glb",
+      "x": 379,
+      "z": 86,
+      "turn": 0,
+      "scale": 1.25,
+      "mirror": false
+    },
+    {
+      "kit": "kaykit-low",
+      "file": "building_H.glb",
+      "x": 375,
+      "z": 116,
+      "turn": 3,
+      "scale": 1.25,
+      "mirror": false
+    },
+    {
+      "kit": "kaykit-low",
+      "file": "building_H.glb",
+      "x": 374.01,
+      "z": 97.225,
+      "turn": 3,
+      "scale": 1.25,
+      "mirror": false
+    },
+    {
+      "kit": "kaykit-props",
+      "file": "car_taxi.glb",
+      "x": 374.369,
+      "z": 111.596,
+      "turn": 3,
+      "scale": 1,
+      "mirror": true,
+      "yaw": 1.776
+    },
+    {
+      "kit": "kaykit-props",
+      "file": "dumpster.glb",
+      "x": 374.847,
+      "z": 113.072,
+      "turn": 2,
+      "scale": 0.75,
+      "mirror": true,
+      "yaw": 2.874
+    },
+    {
+      "kit": "kaykit-props",
+      "file": "dumpster.glb",
+      "x": 375.91,
+      "z": 113.121,
+      "turn": 2,
+      "scale": 0.75,
+      "mirror": true
+    },
+    {
+      "kit": "kaykit-props",
+      "file": "firehydrant.glb",
+      "x": 372.149,
+      "z": 113.224,
+      "turn": 3,
+      "scale": 0.75,
+      "mirror": true
+    },
+    {
+      "kit": "kaykit-props",
+      "file": "box_A.glb",
+      "x": 376.802,
+      "z": 113.654,
+      "turn": 1,
+      "scale": 1,
+      "mirror": true,
+      "yaw": 1.304
+    },
+    {
+      "kit": "kaykit-props",
+      "file": "box_B.glb",
+      "x": 376.566,
+      "z": 113.23,
+      "turn": 1,
+      "scale": 1,
+      "mirror": true,
+      "yaw": 0.267
+    },
+    {
+      "kit": "kaykit-props",
+      "file": "trash_A.glb",
+      "x": 376.812,
+      "z": 113.349,
+      "turn": 0,
+      "scale": 1,
+      "mirror": true
+    },
+    {
+      "kit": "kaykit-props",
+      "file": "trash_B.glb",
+      "x": 376.963,
+      "z": 113.394,
+      "turn": 0,
+      "scale": 1,
+      "mirror": true,
+      "yaw": -0.801
+    },
+    {
+      "kit": "kaykit-props",
+      "file": "trash_A.glb",
+      "x": 375.343,
+      "z": 113.287,
+      "turn": 3,
+      "scale": 1,
+      "mirror": true
+    },
+    {
+      "kit": "kaykit-props",
+      "file": "watertower.glb",
+      "x": 378,
+      "z": 107,
+      "turn": 1,
+      "scale": 1,
+      "mirror": true
+    },
+    {
+      "kit": "roads",
+      "file": "road-straight-3.glb",
+      "x": 370,
+      "z": 110,
+      "turn": 1,
+      "scale": 1,
+      "mirror": true
     }
   ],
   "removedRoads": []

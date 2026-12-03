@@ -71,9 +71,12 @@ export {
   pickCharacterVariant,
 } from "./character-variants.js";
 export {
+  CROWD_MATTE_METALNESS,
+  CROWD_MATTE_ROUGHNESS,
   RARE_PED_MODELS,
   displayedPedColor,
   isRarePedModel,
+  mattePedFinish,
   pedModelTreatment,
 } from "./rare-peds.js";
 

@@ -8,9 +8,12 @@ import {
   characterVariantOptionsFromNames,
 } from "../js/character-variants.js";
 import {
+  CROWD_MATTE_METALNESS,
+  CROWD_MATTE_ROUGHNESS,
   RARE_PED_MODELS,
   displayedPedColor,
   isRarePedModel,
+  mattePedFinish,
   pedModelTreatment,
 } from "../js/rare-peds.js";
 
@@ -23,9 +26,17 @@ function exportedArray(src, name) {
   return [...body.matchAll(/"([^"]+)"/g)].map((m) => m[1]);
 }
 
+function exportedNumber(src, name) {
+  const match = src.match(new RegExp("export const " + name + " = ([0-9.]+)"));
+  if (!match) throw new Error("missing " + name);
+  return Number(match[1]);
+}
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const CHAR_SRC = readFileSync(join(ROOT, "js/characters.js"), "utf8");
 const PED_MODELS = exportedArray(CHAR_SRC, "PED_MODELS");
+const CLOTH_METALNESS = exportedNumber(CHAR_SRC, "CLOTH_METALNESS");
+const CLOTH_ROUGHNESS = exportedNumber(CHAR_SRC, "CLOTH_ROUGHNESS");
 const PIMP = "../06 Player Character/Modular/pimp_v4_smoothA2_UAL.glb";
 const CASUAL = "../06 Player Character/Modular/men_Casual_Hoodie_UAL.glb";
 
@@ -89,11 +100,11 @@ test("the pimp is the only rare pedestrian, and that file is in the crowd list",
   }
 });
 
-test("rare peds skip recolor, part toggling, matte flattening and merge; normal peds do not", () => {
+test("rare peds skip recolor and part toggling, but still use the crowd matte pass", () => {
   assert.deepEqual(pedModelTreatment(PIMP), {
     rare: true,
     applyVariant: false,
-    matte: false,
+    matte: true,
     merge: false,
     recolor: false,
   });
@@ -104,9 +115,13 @@ test("rare peds skip recolor, part toggling, matte flattening and merge; normal 
     merge: true,
     recolor: true,
   });
+  assert.equal(CROWD_MATTE_METALNESS, CLOTH_METALNESS);
+  assert.equal(CROWD_MATTE_ROUGHNESS, CLOTH_ROUGHNESS);
+  assert.equal(CROWD_MATTE_METALNESS, 0);
+  assert.equal(CROWD_MATTE_ROUGHNESS, 0.87);
 });
 
-test("rare peds keep their original material colors and normal peds still get recolored", () => {
+test("rare peds keep authored colors, and their materials are metal 0 with crowd roughness", () => {
   const look = {
     shirt: "#ff0000",
     pants: "#00ff00",
@@ -129,12 +144,20 @@ test("rare peds keep their original material colors and normal peds still get re
 
   const cloth = glbMaterial(PIMP, "Pimp_Purple");
   const chain = glbMaterial(PIMP, "GoldChainMat");
-  assert.equal(cloth.metal, 0);
-  assert.ok(Math.abs(cloth.rough - 0.87) < 0.001);
-  assert.equal(chain.metal, 0);
+  const skin = glbMaterial(PIMP, "Skin");
+  // The file can ship gold/skin with other roughness or metal; the matte
+  // pass still flattens every rare part to the crowd cloth finish.
   assert.ok(Math.abs(chain.rough - 0.6) < 0.001);
-  // Authored gold is not the crowd matte roughness 0.87.
-  assert.ok(Math.abs(chain.rough - 0.87) > 0.2);
+  assert.ok(skin.metal > 0);
+  for (const authored of [cloth, chain, skin]) {
+    const finish = mattePedFinish(authored, pimp);
+    assert.equal(finish.metal, 0);
+    assert.equal(finish.rough, 0.87);
+  }
+  const casualFinish = mattePedFinish({ metal: 0.4, rough: 0.4 }, casual);
+  assert.equal(casualFinish.metal, 0);
+  assert.equal(casualFinish.rough, 0.87);
+
   const names = glbPartNames(PIMP);
   assert.ok(names.includes("GoldChain"));
   assert.ok(names.includes("Farmer_Hat"));

@@ -300,7 +300,8 @@ function prepareTemplate(gltf, variant, rare = false) {
     figure.castShadow = true;
     figure.receiveShadow = true;
   } else {
-    // Keep authored materials and parts, including gold metal/roughness.
+    // Keep authored colors and parts, but flatten shine like everyone else.
+    matteMaterials(model);
     model.traverse((obj) => {
       if (!obj.isMesh && !obj.isSkinnedMesh) return;
       obj.castShadow = true;

@@ -155,6 +155,7 @@ test("the new crowd files are added beside the existing pedestrian models", () =
     "../06 Player Character/Modular/style7_gangster_vest_brown_UAL.glb",
     "../06 Player Character/Modular/women_Punk_night6_bare_v2_UAL.glb",
     "../06 Player Character/Modular/women_Punk_night6_bare_v2_brown_UAL.glb",
+    "../06 Player Character/Modular/pimp_v4_smoothA2_UAL.glb",
   ];
   assert.deepEqual(PED_MODELS.slice(0, 6), existing);
   for (const path of added) assert.ok(PED_MODELS.includes(path), path);
@@ -252,7 +253,7 @@ test("each new crowd GLB has the needed UAL clips and no COLOR_0", () => {
     "Punch_Cross",
   ];
   const added = PED_MODELS.slice(6);
-  assert.equal(added.length, 8);
+  assert.equal(added.length, 9);
   for (const path of added) {
     const json = glbJson(repoPath(path));
     const names = (json.animations || []).map((clip) => clip.name);

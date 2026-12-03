@@ -16,7 +16,8 @@ import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 // The player stays on MainCharacter_v1_medium_leaf_v3. Crowd uses the casual
 // modular files, the concept models, and the added style7 street gangster men
 // plus style6 v2 bare-leg night women (multi-head files; one head is picked
-// per prototype before merge). Cops stay on their own files.
+// per prototype before merge) and the purple pimp (single assembled outfit).
+// Cops stay on their own files.
 export const PLAYER_MODEL = "../06 Player Character/Main Character/MainCharacter_v1_medium_leaf_v3.glb";
 export const PED_MODELS = [
   "../06 Player Character/Modular/men_Casual_Hoodie_UAL.glb",
@@ -33,6 +34,7 @@ export const PED_MODELS = [
   "../06 Player Character/Modular/style7_gangster_vest_brown_UAL.glb",
   "../06 Player Character/Modular/women_Punk_night6_bare_v2_UAL.glb",
   "../06 Player Character/Modular/women_Punk_night6_bare_v2_brown_UAL.glb",
+  "../06 Player Character/Modular/pimp_v4_smoothA2_UAL.glb",
 ];
 // Cop bodies: Blenda's polished builds of Vera's dusty police (bigger chest
 // star), test approved by Ted. Index 0 is the normal cop with the helmet,

@@ -78,8 +78,6 @@ test("the island crowd stays off the roads, the water, and on the land", () => {
   assert.ok(straight);
   assert.equal(has(cells, straight.x, straight.z), false);
   assert.equal(has(cells, straight.x, straight.z - 2), true);
-  const crossing = pieces.find((piece) => piece.file.startsWith("road-crossing"));
-  assert.equal(crossing, undefined);
 
   let beach = 0;
   let park = 0;

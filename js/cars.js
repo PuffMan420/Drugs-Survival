@@ -1486,20 +1486,45 @@ export async function createTraffic(scene, map, pieces = []) {
   };
 
   const plan = planCars(map, pieces);
+  function bayLength(bay) {
+    return Math.hypot(bay.laneX - bay.curbX, bay.laneZ - bay.curbZ);
+  }
+  function pickForBay(hash, bay) {
+    const maxLen = bayLength(bay);
+    for (let step = 0; step < models.length; step += 1) {
+      const index = pick(hash + step * 17);
+      if (models[index].h <= maxLen && models[index].w <= bay.maxW) return index;
+    }
+    return -1;
+  }
+  function placeInBay(car) {
+    const bay = car.bay;
+    const dx = bay.laneX - bay.curbX;
+    const dz = bay.laneZ - bay.curbZ;
+    const len = Math.hypot(dx, dz) || 1;
+    const half = car.h / 2;
+    car.x = bay.curbX + (dx / len) * half;
+    car.z = bay.curbZ + (dz / len) * half;
+  }
   for (const car of plan.parked) {
-    car.model = pick(car.hash);
+    car.model = car.bay ? pickForBay(car.hash, car.bay) : pick(car.hash);
+    if (car.model < 0) continue;
     car.w = models[car.model].w;
     car.h = models[car.model].h;
     car.bodyH = models[car.model].bodyH;
     car.bodyLift = models[car.model].bodyLift;
     car.bulky = !!models[car.model].bulky;
-    car.y = GROUND_Y;
+    car.y = car.y ?? GROUND_Y;
     car.angle = headingAngle(car.hx, car.hz);
     car.level = wearLevel(models[car.model].file, car.hash);
     attachDoor(car, models[car.model]);
+    if (car.bay) placeInBay(car);
     settleParked(car, map);
     initCarHealth(car);
     car.smokeSoundPlayed = false;
+  }
+  for (let i = plan.parked.length - 1; i >= 0; i -= 1) {
+    if (plan.parked[i].model < 0) plan.parked.splice(i, 1);
   }
   const parked = plan.parked;
   const sim = createSim(plan, models, pick);

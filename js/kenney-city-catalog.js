@@ -396,7 +396,7 @@ export const KITS = [
       {
         "file": "road-side-entry-2.glb",
         "url": "GLB format/road-side-entry.glb",
-        "texture": "assets/roads/road-straight-2_v3-clean.png"
+        "texture": "assets/roads/road-side-entry-2.png"
       },
       {
         "file": "road-side-entry-3.glb",
@@ -414,7 +414,7 @@ export const KITS = [
       {
         "file": "road-side-exit-2.glb",
         "url": "GLB format/road-side-exit.glb",
-        "texture": "assets/roads/road-straight-2_v3-clean.png"
+        "texture": "assets/roads/road-side-exit-2.png"
       },
       {
         "file": "road-side-exit-3.glb",

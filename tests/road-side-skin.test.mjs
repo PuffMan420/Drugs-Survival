@@ -7,9 +7,11 @@ import { distanceToOuterCurb, outerCurbSamples, sideRoadUV } from "../js/road-si
 
 const STAINED = "assets/roads/road-straight-2_v3.png";
 const CLEAN = "assets/roads/road-straight-2_v3-clean.png";
+const ENTRY2 = "assets/roads/road-side-entry-2.png";
+const EXIT2 = "assets/roads/road-side-exit-2.png";
 const SKINNED = [
-  ["road-side-entry-2.glb", "GLB format/road-side-entry.glb", CLEAN],
-  ["road-side-exit-2.glb", "GLB format/road-side-exit.glb", CLEAN],
+  ["road-side-entry-2.glb", "GLB format/road-side-entry.glb", ENTRY2],
+  ["road-side-exit-2.glb", "GLB format/road-side-exit.glb", EXIT2],
   ["road-side-2.glb", "GLB format/road-side.glb", STAINED],
 ];
 const PARKING = [
@@ -310,4 +312,34 @@ test("the parking pieces reuse the side meshes and paint only the pocket", () =>
   assert.equal(exitFar.length, 4);
   const exitShift = (exitFar[0][0] + exitFar[0][1]) / 2 - (exitNear[0][0] + exitNear[0][1]) / 2;
   assert.ok(exitShift > 15, `exit angle ${exitShift}`);
+});
+
+test("entry-2 and exit-2 add one end-bay line that matches road-side-3", () => {
+  const clean = readPng(CLEAN);
+  const side = readPng("assets/roads/road-side-3.png");
+  const entry = readPng(ENTRY2);
+  const exit = readPng(EXIT2);
+  const sideBands = bandsAt(side, clean, 410);
+  assert.equal(sideBands.length, 4);
+  const entryBands = bandsAt(entry, clean, 410);
+  const exitBands = bandsAt(exit, clean, 410);
+  assert.equal(entryBands.length, 1);
+  assert.equal(exitBands.length, 1);
+  // Entry's line matches the first side-3 line; exit's matches the last.
+  assert.deepEqual(entryBands[0], sideBands[0]);
+  assert.deepEqual(exitBands[0], sideBands[3]);
+  for (const [png, file] of [[entry, ENTRY2], [exit, EXIT2]]) {
+    let pocket = 0;
+    for (let y = 0; y < png.height; y += 1) {
+      for (let x = 0; x < png.width; x += 1) {
+        if (!changed(png, clean, x, y)) continue;
+        assert.ok(y >= 360 && y <= 460, `${file} paint at ${x},${y}`);
+        const i = (y * png.width + x) * png.channels;
+        const yellower = (png.pixels[i] - png.pixels[i + 2]) - (clean.pixels[i] - clean.pixels[i + 2]);
+        assert.ok(yellower > 0, `${file} yellow at ${x},${y}`);
+        pocket += 1;
+      }
+    }
+    assert.ok(pocket > 200 && pocket < 4000, `${file} pocket ${pocket}`);
+  }
 });

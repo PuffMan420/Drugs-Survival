@@ -7,6 +7,7 @@
 
 import { initCarHealth, shouldCullWreck } from "./car-damage.js";
 import { planBuiltLanes } from "./built-lanes.js";
+import { ROAD_ASPHALT_LOCAL, ROAD_Y, TIRE_ABOVE_ASPHALT } from "./piece-surface.js";
 import { DRIVEN_ROAD, tileHash } from "./cells.js";
 import { planKenneyRoads, westOfCanal } from "./kenney-road-plan.js";
 import {
@@ -116,6 +117,83 @@ function lerpAngle(from, to, t) {
   while (delta > Math.PI) delta -= Math.PI * 2;
   while (delta < -Math.PI) delta += Math.PI * 2;
   return from + delta * t;
+}
+
+
+// road-side-3 stall lines, plus one extra bay on each end (local X ±0.625),
+// which sits on the neighbouring entry/exit piece still in the wide pocket.
+// One car sits in each bay, between two yellow lines, facing along those
+// lines (nose in or out).
+const SIDE_PARK_FILE = "road-side-3.glb";
+const SIDE_STALL_X = [-0.625, -0.375, -0.125, 0.125, 0.375, 0.625];
+// Just onto the parking asphalt, inside the outer curb at local z = -0.71.
+const SIDE_CURB_Z = -0.7;
+// Short of the westbound travel lane (lane centre at local z = -0.15).
+const SIDE_LANE_Z = -0.26;
+
+function pieceSize(piece, span) {
+  const scale = piece.scale == null ? 1 : Number(piece.scale);
+  return 4 * span * (Number.isFinite(scale) && scale > 0 ? scale : 1);
+}
+
+function pointOnPiece(piece, size, span, lx, ly, lz) {
+  let x = (piece.mirror === true ? -size : size) * lx;
+  const y = size * ly;
+  let z = size * lz;
+  const turn = ((Number(piece.turn) % 4) + 4) % 4;
+  if (turn === 1) {
+    const next = x;
+    x = z;
+    z = -next;
+  } else if (turn === 2) {
+    x = -x;
+    z = -z;
+  } else if (turn === 3) {
+    const next = x;
+    x = -z;
+    z = next;
+  }
+  return {
+    x: (piece.x + 0.5) * span + x,
+    y: ROAD_Y + y + TIRE_ABOVE_ASPHALT,
+    z: (piece.z + 0.5) * span + z,
+  };
+}
+
+function addSideParked(pieces, parked, span, clear, key) {
+  const list = Array.isArray(pieces) ? pieces : [];
+  for (const piece of list) {
+    if (!piece || piece.kit !== "roads" || piece.file !== SIDE_PARK_FILE) continue;
+    if (!Number.isFinite(piece.x) || !Number.isFinite(piece.z)) continue;
+    if (!Number.isInteger(Number(piece.turn))) continue;
+    const size = pieceSize(piece, span);
+    const maxW = 0.25 * size - 4;
+    for (let i = 0; i < SIDE_STALL_X.length - 1; i += 1) {
+      const midX = (SIDE_STALL_X[i] + SIDE_STALL_X[i + 1]) / 2;
+      const curb = pointOnPiece(piece, size, span, midX, ROAD_ASPHALT_LOCAL, SIDE_CURB_Z);
+      const lane = pointOnPiece(piece, size, span, midX, ROAD_ASPHALT_LOCAL, SIDE_LANE_Z);
+      const dx = lane.x - curb.x;
+      const dz = lane.z - curb.z;
+      const len = Math.hypot(dx, dz) || 1;
+      const ux = dx / len;
+      const uz = dz / len;
+      const tx = Math.floor(curb.x / span);
+      const tz = Math.floor(curb.z / span);
+      if (clear.has(key(tx, tz))) continue;
+      const flip = tileHash(tx + i, tz) % 2 === 0;
+      parked.push({
+        x: (curb.x + lane.x) / 2,
+        z: (curb.z + lane.z) / 2,
+        y: curb.y,
+        hx: flip ? -ux : ux,
+        hz: flip ? -uz : uz,
+        hash: tileHash(tx, tz + i + 1),
+        tx,
+        tz,
+        bay: { curbX: curb.x, curbZ: curb.z, laneX: lane.x, laneZ: lane.z, maxW },
+      });
+    }
+  }
 }
 
 export function planCars(map, pieces = []) {
@@ -231,6 +309,7 @@ export function planCars(map, pieces = []) {
       });
     }
   }
+  addSideParked(pieces, parked, span, clear, key);
 
   function open(x, z) {
     if (westOfCanal(x, z)) return false;
